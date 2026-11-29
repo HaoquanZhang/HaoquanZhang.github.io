@@ -31,14 +31,14 @@
     <meta name="twitter:description" content="Research in vision as text, multimodal learning, and agentic and active vision.">
     <meta name="twitter:image" content="https://haoquanzhang.github.io/images/face.jpg">
     <link rel="shortcut icon" href="images/favicon/iris.webp" type="image/x-icon">
-    <link rel="stylesheet" href="css/desktop.css?v=20261123-final" media="screen and (min-width: 601px)">
-    <link rel="stylesheet" href="css/mobile.css?v=20261123-final" media="screen and (max-width: 600px)">
-    <link rel="stylesheet" href="css/desktop.css?v=20261123-final" media="print">
-    <link rel="stylesheet" href="css/research-filter.css?v=20261120-geist">
-    <link rel="stylesheet" href="css/publication-preview.css?v=20261120-all-geist">
-    <link rel="stylesheet" href="css/news.css?v=20261121-soft-focus">
-    <link rel="stylesheet" href="css/blog.css?v=20261121-link-consistency">
-    <link rel="stylesheet" href="css/footer.css?v=20261123-final">
+    <link rel="stylesheet" href="css/desktop.css" media="screen and (min-width: 601px)">
+    <link rel="stylesheet" href="css/mobile.css" media="screen and (max-width: 600px)">
+    <link rel="stylesheet" href="css/desktop.css" media="print">
+    <link rel="stylesheet" href="css/research-filter.css">
+    <link rel="stylesheet" href="css/publication-preview.css">
+    <link rel="stylesheet" href="css/news.css">
+    <link rel="stylesheet" href="css/blog.css">
+    <link rel="stylesheet" href="css/footer.css">
     <!-- Google Fonts: Geist -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,7 +98,7 @@
                 My research focuses on how models represent and interact with the visual world. Through <a href="https://spherelab.ai/SGP-Gen/">SGP-Gen</a> and <a href="pixelbench/">PixelBench</a>, I explore vision as text and how training on textual representations of visual content can improve multimodal understanding and generation.
               </p>
               <p class="bio-text">
-                <a href="https://agent-x.space">We</a> also study agentic and active vision: how models can use code and tools to actively gather and manipulate visual information as they reason. We explore how to build, train, and evaluate these capabilities through <a href="https://agent-x.space/pyvision/">PyVision</a>, <a href="https://agent-x.space/pyvision-rl/">PyVision-RL</a>, and <a href="https://agent-x.space/tirbench/">TIR-Bench</a>.
+                <a href="https://agent-x.space">We</a> also study agentic and active vision: how models can use code and tools to actively gather and manipulate visual information as they reason. We explore how to <span class="bio-verb" data-work="pyvision">build</span>, <span class="bio-verb" data-work="pyvision-rl">train</span>, and <span class="bio-verb" data-work="tir-bench">evaluate</span> these capabilities through <a class="bio-work" data-work="pyvision" href="https://agent-x.space/pyvision/">PyVision</a>, <a class="bio-work" data-work="pyvision-rl" href="https://agent-x.space/pyvision-rl/">PyVision-RL</a>, and <a class="bio-work" data-work="tir-bench" href="https://agent-x.space/tirbench/">TIR-Bench</a>.
               </p>
               <p class="bio-note">Also exploring what’s next.</p>
             </div>
@@ -148,6 +148,11 @@
             <button type="button" class="research-filter__btn is-active" data-filter="selected" aria-pressed="true" aria-controls="publications-container"><span class="research-filter__label">Favorites</span></button>
             <button type="button" class="research-filter__btn" data-filter="agentic-vision" aria-pressed="false" aria-controls="publications-container"><span class="research-filter__label">Agentic Vision</span></button>
             <button type="button" class="research-filter__btn" data-filter="visual-generation" aria-pressed="false" aria-controls="publications-container"><span class="research-filter__label">Visual Generation</span></button>
+          </div>
+        </div>
+        <div id="research-favorites-note" class="research-favorites-note is-visible" aria-hidden="false">
+          <div class="research-favorites-note__inner">
+            <p class="research-favorites-note__text">Mostly led or co-led by me, plus a few others that are well worth a look.</p>
           </div>
         </div>
         <div class="research-line-intro" aria-live="polite" aria-hidden="true">
@@ -264,6 +269,6 @@
       <p>© 2026 Haoquan Zhang. All rights reserved.</p>
     </footer>
 
-    <script src="js/main.js?v=20261123-final"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>

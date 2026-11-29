@@ -239,6 +239,46 @@ h2 strong {
   border: none;
 }
 
+.research-favorites-note {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin: 0 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease,
+    visibility 0s 0.24s;
+}
+
+.research-favorites-note.is-visible {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease 0.04s,
+    visibility 0s;
+}
+
+.research-favorites-note.is-leaving {
+  opacity: 0;
+}
+
+.research-favorites-note__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.research-favorites-note__text {
+  margin: 0;
+  padding: 2px 0 6px;
+  color: #888;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
 .research-line-intro {
   max-height: 0;
   margin: 0 20px;
@@ -308,6 +348,7 @@ h2 strong {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .research-favorites-note,
   .research-line-intro,
   .research-line-intro__description,
   #publications-container,
@@ -808,6 +849,45 @@ hr {
   text-decoration-color: #b3b3b3;
 }
 
+.bio-verb {
+  transition: color 0.2s ease;
+}
+
+.bio-text a.bio-work {
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .bio-text a.bio-work:hover {
+    color: #e26416;
+    text-decoration-color: rgb(226 100 22 / 45%);
+  }
+
+  .bio-text:has(.bio-work[data-work="pyvision"]:hover) .bio-verb[data-work="pyvision"],
+  .bio-text:has(.bio-work[data-work="pyvision-rl"]:hover) .bio-verb[data-work="pyvision-rl"],
+  .bio-text:has(.bio-work[data-work="tir-bench"]:hover) .bio-verb[data-work="tir-bench"] {
+    color: #e26416;
+  }
+}
+
+.bio-text a.bio-work:focus-visible {
+  color: #e26416;
+  text-decoration-color: rgb(226 100 22 / 45%);
+}
+
+.bio-text:has(.bio-work[data-work="pyvision"]:focus-visible) .bio-verb[data-work="pyvision"],
+.bio-text:has(.bio-work[data-work="pyvision-rl"]:focus-visible) .bio-verb[data-work="pyvision-rl"],
+.bio-text:has(.bio-work[data-work="tir-bench"]:focus-visible) .bio-verb[data-work="tir-bench"] {
+  color: #e26416;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-verb,
+  .bio-text a.bio-work {
+    transition: none;
+  }
+}
+
 /* News section styling */
 .news-container {
   padding: 0 20px;
@@ -837,7 +917,7 @@ hr {
 }
 
 .news-content strong {
-  font-weight: 400;
+  font-weight: inherit;
 }
 
 .news-content a {

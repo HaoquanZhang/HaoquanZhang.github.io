@@ -239,8 +239,16 @@ function updateResearchFilterIndicator() {
 function updateResearchContent(normalized, filteredPublications) {
   const container = document.getElementById('publications-container');
   const lineContent = researchLineContent[normalized] || researchLineContent.selected;
+  const favoritesNote = document.getElementById('research-favorites-note');
   const intro = document.querySelector('.research-line-intro');
   const introDescription = document.getElementById('research-line-description');
+
+  if (favoritesNote) {
+    const showFavoritesNote = normalized === 'selected';
+    favoritesNote.classList.toggle('is-visible', showFavoritesNote);
+    favoritesNote.classList.remove('is-leaving');
+    favoritesNote.setAttribute('aria-hidden', showFavoritesNote ? 'false' : 'true');
+  }
 
   if (intro && introDescription) {
     const showIntro = showResearchLineDescriptions && normalized !== 'selected';
@@ -273,6 +281,7 @@ function setResearchFilter(filter, skipTransition = false) {
   });
 
   const container = document.getElementById('publications-container');
+  const favoritesNote = document.getElementById('research-favorites-note');
   const intro = document.querySelector('.research-line-intro');
   if (!skipTransition && getActiveResearchFilter() === normalized && container && container.children.length > 0) {
     return;
@@ -308,6 +317,9 @@ function setResearchFilter(filter, skipTransition = false) {
   }
 
   container.classList.add('is-leaving');
+  if (favoritesNote && favoritesNote.classList.contains('is-visible') && normalized !== 'selected') {
+    favoritesNote.classList.add('is-leaving');
+  }
   if (intro && intro.classList.contains('is-visible')) {
     intro.classList.add('is-leaving');
   }
@@ -350,7 +362,7 @@ function initResearchFilter() {
 async function renderPublications() {
   try {
     await loadAuthorLinks();
-    const response = await fetch('data/publications.json?v=20261120-copy', { cache: 'no-cache' });
+    const response = await fetch('data/publications.json', { cache: 'no-cache' });
     allPublications = await response.json();
     initResearchFilter();
   } catch (error) {
