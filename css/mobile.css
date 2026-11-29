@@ -471,7 +471,7 @@ hr {
   margin: 0;
   font-family: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 13px;
-  font-weight: 400;
+  font-weight: 450;
   line-height: 1.3;
   color: #999;
 }
@@ -498,7 +498,7 @@ hr {
 .exp-period {
   font-size: 14px;
   color: #999;
-  font-weight: normal;
+  font-weight: 450;
   font-family: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   margin-bottom: 6px;
 }
@@ -529,14 +529,14 @@ hr {
   font-weight: 550;
   font-size: 16px;
   line-height: 1.4;
-  color: #000000;
+  color: #111;
   font-family: inherit;
 }
 
 .exp-position {
   font-size: 14px;
   color: #999;
-  font-weight: 400;
+  font-weight: 450;
   font-family: inherit;
 }
 
@@ -618,7 +618,7 @@ hr {
 
 .bio-links a:hover,
 .bio-links a:focus {
-  color: #8f8f8f;
+  color: #8e8e8e;
   text-decoration-color: #b3b3b3;
 }
 
@@ -723,7 +723,7 @@ hr {
 
 .bio-text a:hover,
 .bio-text a:focus {
-  color: #9a9a9a;
+  color: #8e8e8e;
   text-decoration-color: #b3b3b3;
 }
 
@@ -778,7 +778,7 @@ hr {
 }
 
 .news-date {
-  font-weight: normal;
+  font-weight: 450;
   font-size: 14px;
   color: #999;
   font-family: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -805,16 +805,15 @@ hr {
 
 .news-content a:hover,
 .news-content a:focus {
-  color: #9a9a9a;
+  color: #8e8e8e;
   text-decoration-color: #b3b3b3;
 }
 
 .news-content .exp-mentor-logo {
   display: inline-block;
-  height: 1.15em;
-  width: 1.15em;
-  margin: 0 0.15em;
-  vertical-align: -0.15em;
+  height: 1em;
+  width: 1em;
+  vertical-align: -0.16em;
   object-fit: contain;
 }
 

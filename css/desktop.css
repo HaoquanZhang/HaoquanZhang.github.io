@@ -332,8 +332,10 @@ h2 strong {
 .paper-container:nth-child(3) { animation-delay: 0.07s; }
 .paper-container:nth-child(4) { animation-delay: 0.105s; }
 
-#publications-container:has(.paper-container:hover) .paper-container:not(:hover) {
-  opacity: 0.68;
+@media (hover: hover) and (pointer: fine) {
+  #publications-container:has(.paper-container:hover) .paper-container:not(:hover) {
+    opacity: 0.68;
+  }
 }
 
 @keyframes research-content-enter {
@@ -633,13 +635,14 @@ hr {
 }
 
 .exp-title {
+  color: #222;
   font-weight: 550;
   font-size: 16px;
   line-height: 1.2;
 }
 
 .exp-position {
-  font-weight: normal;
+  font-weight: 450;
   font-size: 15px;
   color: #999;
 }
@@ -903,7 +906,7 @@ hr {
   right: calc(100% + 16px);
   top: 8px;
   font-family: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-weight: normal;
+  font-weight: 450;
   font-size: 15px;
   line-height: 1.5;
   color: #999;
