@@ -41,8 +41,8 @@
   --accent-deep: #c45a0c;
   --accent-soft: #fff3e8;
 
-  /* BangWedgeD renders all ! and ！; Charter for editorial text; Helvetica strictly for model names */
-  --cambria: "BangWedgeD", "ArticleCharter", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+  /* BangWedgeD renders all ! and ！; Charter for Latin editorial text; PingFang SC for modern Chinese */
+  --cambria: "BangWedgeD", "ArticleCharter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", Georgia, serif;
   --helvetica: "BangWedgeD", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 
   /* Unified animation duration and easing across all hover and stage transitions */
@@ -197,8 +197,13 @@ html[lang="zh-CN"] [data-copy="en"] {
 }
 
 html[lang="zh-CN"] .hero-question {
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+html[lang="zh-CN"] .section-head h2 {
+  font-weight: 600;
 }
 
 /* !!!Bench Brand Wordmark directly below the question in Charter */
