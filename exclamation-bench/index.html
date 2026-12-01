@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://haoquanzhang.github.io/exclamation-bench/og-card.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../pixelbench/assets/fonts/charter-roman.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261201-pingfang">
+  <link rel="stylesheet" href="styles.css?v=20261201-gh">
   <script defer src="data/summary-data.js?v=20261201-clean"></script>
   <script defer src="app.js?v=20261201-clean"></script>
   <script defer src="data/responses-data.js?v=20261201-clean"></script>
@@ -33,7 +33,10 @@
     <section class="hero-screen" aria-labelledby="hero-question">
       <div class="hero-chrome">
         <a class="back-link" href="../">← Haoquan</a>
-        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">中</button>
+        <div class="hero-chrome__right">
+          <a class="chrome-link" href="https://github.com/HaoquanZhang/HaoquanZhang.github.io/tree/main/exclamation-bench" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">中</button>
+        </div>
       </div>
 
       <div class="hero-center">
@@ -201,14 +204,16 @@
           </p>
         </div>
 
-        <div class="data-links" aria-label="Raw data downloads">
+        <div class="data-links" aria-label="Code and raw data">
+          <a href="https://github.com/HaoquanZhang/HaoquanZhang.github.io/tree/main/exclamation-bench" target="_blank" rel="noopener noreferrer">GitHub (Prompts &amp; Code) ↗</a>
+          <a href="prompts.jsonl" download>prompts.jsonl ↓</a>
+          <a href="prompts_zh.jsonl" download>prompts_zh.jsonl ↓</a>
+          <a href="run_bench.py" download>run_bench.py ↓</a>
+          <a href="analyze.py" download>analyze.py ↓</a>
+          <a href="scored_responses.jsonl" download>scored_responses.jsonl ↓</a>
           <a href="leaderboard.csv" download>leaderboard.csv ↓</a>
           <a href="category_results.csv" download>category_results.csv ↓</a>
           <a href="summary.json" download>summary.json ↓</a>
-          <a href="prompts.jsonl" download>prompts.jsonl ↓</a>
-          <a href="scored_responses.jsonl" download>scored_responses.jsonl ↓</a>
-          <a href="RESULTS.md" download>RESULTS.md ↓</a>
-          <a href="analyze.py" download>analyze.py ↓</a>
         </div>
       </section>
     </div>
@@ -226,7 +231,7 @@
         </svg>Bench</a>
       <span>· 2026.11.18</span>
     </span>
-    <span><a href="../">Haoquan Zhang</a> · <a href="#top" data-en="Top ↑" data-zh="回到顶部 ↑">Top ↑</a></span>
+    <span><a href="../">Haoquan Zhang</a> · <a href="https://github.com/HaoquanZhang/HaoquanZhang.github.io/tree/main/exclamation-bench" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="#top" data-en="Top ↑" data-zh="回到顶部 ↑">Top ↑</a></span>
   </footer>
 </body>
 </html>

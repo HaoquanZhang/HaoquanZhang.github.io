@@ -150,7 +150,15 @@ html[lang="zh-CN"] [data-copy="en"] {
   pointer-events: none;
 }
 
+.hero-chrome__right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  pointer-events: auto;
+}
+
 .back-link,
+.chrome-link,
 .lang-toggle {
   pointer-events: auto;
   font-family: var(--cambria);
@@ -160,6 +168,7 @@ html[lang="zh-CN"] [data-copy="en"] {
 }
 
 .back-link:hover,
+.chrome-link:hover,
 .lang-toggle:hover {
   color: var(--grey-dark);
 }
@@ -1132,6 +1141,7 @@ html[lang="zh-CN"] .section-head h2 {
   }
 
   .back-link,
+  .chrome-link,
   .lang-toggle {
     padding: 6px 2px;
     font-size: 13.5px;
