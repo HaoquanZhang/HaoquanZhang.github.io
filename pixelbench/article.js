@@ -77,9 +77,21 @@
     const contents = $('.contents');
     const marker = $('.contents-marker');
     const links = [...contents.querySelectorAll('a[href^="#"]')];
-    const mobileLinks = [...document.querySelectorAll('.mobile-contents a')];
+    const headerContents = $('.header-contents');
+    const trigger = headerContents?.querySelector('.contents-trigger');
+    const menu = headerContents?.querySelector('.header-contents-menu');
+    const mobileLinks = [...document.querySelectorAll('.header-contents-menu a[href^="#"]')];
     const sections = links.map(link => $(link.getAttribute('href')));
+    const mobileMQ = window.matchMedia('(max-width: 1100px)');
     let scheduled = false;
+
+    function setMenuOpen(open) {
+      if (!trigger || !menu) return;
+      const next = Boolean(open && mobileMQ.matches);
+      trigger.setAttribute('aria-expanded', String(next));
+      menu.hidden = !next;
+    }
+
     function update() {
       scheduled = false;
       const threshold = Math.min(220, window.innerHeight * 0.3);
@@ -90,8 +102,10 @@
         link.classList.toggle('active', index === active);
         if (index === active) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
-        if (index === active) mobileLinks[index].setAttribute('aria-current', 'location');
-        else mobileLinks[index].removeAttribute('aria-current');
+        if (mobileLinks[index]) {
+          if (index === active) mobileLinks[index].setAttribute('aria-current', 'location');
+          else mobileLinks[index].removeAttribute('aria-current');
+        }
       });
       if (contents.offsetWidth) {
         // Align with the first line, including labels that wrap onto two lines.
@@ -105,9 +119,19 @@
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     document.addEventListener('languagechange', schedule);
-    mobileLinks.forEach(link => link.addEventListener('click', () => {
-      $('.mobile-contents details').open = false;
-    }));
+    trigger?.addEventListener('click', () => setMenuOpen(menu.hidden));
+    mobileLinks.forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+    document.addEventListener('click', event => {
+      if (menu && !menu.hidden && !headerContents.contains(event.target)) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu && !menu.hidden) {
+        const returnFocus = headerContents.contains(document.activeElement);
+        setMenuOpen(false);
+        if (returnFocus) trigger.focus();
+      }
+    });
+    mobileMQ.addEventListener('change', () => setMenuOpen(false));
     document.fonts.ready.then(schedule);
     update();
   }

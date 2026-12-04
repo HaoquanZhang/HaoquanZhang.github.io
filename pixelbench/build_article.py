@@ -218,8 +218,11 @@ def main():
     for filename in ['i18n.js','pixel-transition.js','figures.js','scaling.js','sidenotes.js']:
         script=soup.new_tag('script',src=filename,defer=True)
         soup.select_one('script[src="hero.js"]').insert_before(script)
-    action=soup.new_tag('div',attrs={'class':'header-actions'})
-    link=soup.select_one('.header-link');link.wrap(action)
+    action = soup.select_one('.header-actions')
+    if action is None:
+        action = soup.new_tag('div', attrs={'class': 'header-actions'})
+        link = soup.select_one('.header-link')
+        link.wrap(action)
     language=soup.new_tag('div',id='language-switcher',attrs={
         'class':'language-switcher','role':'group','aria-label':'Language',
         'data-en-aria-label':'Language','data-zh-aria-label':'语言','hidden':''})

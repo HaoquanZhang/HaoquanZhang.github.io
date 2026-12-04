@@ -111,8 +111,9 @@
           { opacity: 1, transform: `translateY(${offset}px)`, offset: .36, easing: 'cubic-bezier(.22,.72,.16,1)' },
           { opacity: 1, transform: 'translateY(0)', offset: 1 }
         ], { duration: TIMING.title });
-        for (const [selector, delay] of [['.site-header', 1080], ['.hero-deck', 1440], ['.hero-figure', 1160], ['.article-layout', 1880], ['.mobile-contents', 1880], ['.site-footer', 1880]]) {
-          animate(document.querySelector(selector), [{ opacity: 0 }, { opacity: 1 }], { duration: 620, delay, easing: 'ease-out' });
+        for (const [selector, delay] of [['.site-header', 1080], ['.hero-deck', 1440], ['.hero-figure', 1160], ['.article-layout', 1880], ['.site-footer', 1880]]) {
+          const element = document.querySelector(selector);
+          if (element) animate(element, [{ opacity: 0 }, { opacity: 1 }], { duration: 620, delay, easing: 'ease-out' });
         }
         cards.forEach((card, index) => {
           animate(card.querySelector('.specimen-label'), [{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 600, delay: revealAt + index * TIMING.stagger + 500 });

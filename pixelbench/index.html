@@ -27,15 +27,23 @@
       setTimeout(() => document.documentElement.classList.remove('intro-pending'), 6000);
     }
   </script>
-<link href="styles.css?v=4c7cec8636b9" rel="stylesheet"/>
-<script defer="True" src="i18n.js?v=b07d44f47f36"></script><script defer="True" src="pixel-transition.js?v=b1c24f6fe454"></script><script defer="True" src="figures.js?v=def316a93a1d"></script><script defer="True" src="scaling.js?v=871bda7b1702"></script><script defer="True" src="sidenotes.js?v=6fdc4d7d8925"></script><script defer="" src="hero.js?v=beed221e6b15"></script>
-<script defer="" src="article.js?v=e559a30284a4"></script>
+<link href="styles.css?v=54608b0f01cd" rel="stylesheet"/>
+<script defer="True" src="i18n.js?v=b07d44f47f36"></script><script defer="True" src="pixel-transition.js?v=b1c24f6fe454"></script><script defer="True" src="figures.js?v=def316a93a1d"></script><script defer="True" src="scaling.js?v=871bda7b1702"></script><script defer="True" src="sidenotes.js?v=6fdc4d7d8925"></script><script defer="" src="hero.js?v=60bef429542a"></script>
+<script defer="" src="article.js?v=0a09e369c5bd"></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#overview"><span data-en="Skip to article" data-zh="跳至正文">Skip to article</span></a>
 <header class="site-header">
 <a aria-label="PixelBench, back to top" class="wordmark" data-en-aria-label="PixelBench, back to top" data-zh-aria-label="PixelBench，返回顶部" href="#top" lang="en">PixelBench</a>
-<div class="header-actions"><a class="header-link" href="#representation"><span data-en="Explore the pixels" data-zh="探索像素">Explore the pixels</span><span aria-hidden="true">↗</span></a></div>
+<div class="header-actions">
+<a class="header-link" href="#representation"><span data-en="Explore the pixels" data-zh="探索像素">Explore the pixels</span><span aria-hidden="true">↗</span></a>
+<nav aria-label="Article sections" class="header-contents" data-en-aria-label="Article sections" data-zh-aria-label="文章章节">
+<button aria-controls="header-contents-menu" aria-expanded="false" class="contents-trigger" type="button"><span data-en="Contents" data-zh="目录">Contents</span><svg aria-hidden="true" class="contents-chevron" viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="header-contents-menu" hidden="" id="header-contents-menu">
+<div class="header-contents-inner"><a data-section-number="1" href="#overview"><span data-en="From code to pixels" data-zh="从代码到像素">From code to pixels</span></a><a data-section-number="2" href="#representation"><span data-en="Making pixels practical to write: palette first, indices next" data-zh="先让像素适合文本输出">Making pixels practical to write: palette first, indices next</span></a><a data-section-number="3" href="#reconstruction"><span data-en="What can the models draw?" data-zh="模型能画出什么？">What can the models draw?</span></a><a data-section-number="4" href="#resolution"><span data-en="Do larger grids make better images?" data-zh="网格更大，就能画得更好吗？">Do larger grids make better images?</span></a><a data-section-number="5" href="#understanding"><span data-en="Can they read what they draw?" data-zh="画得出来，也读得懂吗？">Can they read what they draw?</span></a><a data-section-number="6" href="#training"><span data-en="Training visual understanding through reconstruction" data-zh="用像素重建来训练视觉理解">Training visual understanding through reconstruction</span></a><a data-section-number="7" href="#outlook"><span data-en="What should we explore next?" data-zh="还有哪些问题值得继续做？">What should we explore next?</span></a></div>
+</div>
+</nav>
+</div>
 </header>
 <main>
 <header class="hero">
@@ -69,7 +77,6 @@
 </div>
 <figcaption><span><span data-en="Text-to-Pixel outputs by GPT-6 Astra. Select an image to inspect its pixels." data-zh="GPT-6 Astra 的 Text-to-Pixel 输出。选择图像以查看像素。">Text-to-Pixel outputs by GPT-6 Astra. Select an image to inspect its pixels.</span></span><button aria-label="Replay the pixel rendering" class="replay-rendering" data-en-aria-label="Replay the pixel rendering" data-en-title="Replay rendering" data-zh-aria-label="重播像素渲染动画" data-zh-title="重播渲染动画" hidden="" id="replay-rendering" title="Replay rendering" type="button"><span aria-hidden="true">↻</span><span data-en="Replay" data-zh="重播">Replay</span></button></figcaption>
 </figure>
-<nav aria-label="Article sections" class="mobile-contents" data-en-aria-label="Article sections" data-zh-aria-label="文章章节"><details><summary><span data-en="Contents" data-zh="目录">Contents</span><span aria-hidden="true">＋</span></summary><a data-section-number="1" href="#overview"><span data-en="From code to pixels" data-zh="从代码到像素">From code to pixels</span></a><a data-section-number="2" href="#representation"><span data-en="Making pixels practical to write: palette first, indices next" data-zh="先让像素适合文本输出">Making pixels practical to write: palette first, indices next</span></a><a data-section-number="3" href="#reconstruction"><span data-en="What can the models draw?" data-zh="模型能画出什么？">What can the models draw?</span></a><a data-section-number="4" href="#resolution"><span data-en="Do larger grids make better images?" data-zh="网格更大，就能画得更好吗？">Do larger grids make better images?</span></a><a data-section-number="5" href="#understanding"><span data-en="Can they read what they draw?" data-zh="画得出来，也读得懂吗？">Can they read what they draw?</span></a><a data-section-number="6" href="#training"><span data-en="Training visual understanding through reconstruction" data-zh="用像素重建来训练视觉理解">Training visual understanding through reconstruction</span></a><a data-section-number="7" href="#outlook"><span data-en="What should we explore next?" data-zh="还有哪些问题值得继续做？">What should we explore next?</span></a></details></nav>
 <div class="article-layout">
 <aside class="contents-rail">
 <div class="rail-sticky">
