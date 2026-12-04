@@ -386,14 +386,26 @@
   }
 
   function syncPhraseModelListActive() {
+    const listEl = $('phrase-model-list');
+    let activeBtn = null;
     document.querySelectorAll('.phrase-model-btn').forEach((btn) => {
       const active = btn.dataset.phraseModel === state.phraseModel;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
-      if (active && window.innerWidth <= 640) {
-        btn.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
-      }
+      if (active) activeBtn = btn;
     });
+
+    // Scroll only the horizontal pill strip so mobile height changes never yank the page vertically
+    if (activeBtn && listEl && window.innerWidth <= 640) {
+      const targetLeft = Math.max(
+        0,
+        activeBtn.offsetLeft - (listEl.clientWidth - activeBtn.offsetWidth) / 2
+      );
+      listEl.scrollTo({
+        left: targetLeft,
+        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      });
+    }
   }
 
   function switchPhraseModel(nextModel, animate = true) {
@@ -894,6 +906,26 @@
     return measureCtx.measureText(text).width;
   }
 
+  let pinnedPunctModel = null;
+  let punctOutsideBound = false;
+
+  function applyTrackedPunctModel(grid, modelId) {
+    if (!grid) return;
+    const active = modelId || null;
+    grid.classList.toggle('is-tracking', Boolean(active));
+    grid.querySelectorAll('.hbar-row').forEach((row) => {
+      if (!active) {
+        row.classList.remove('is-tracked', 'is-dimmed-top');
+        return;
+      }
+      const match = row.dataset.pmodel === active;
+      row.classList.toggle('is-tracked', match);
+      if (row.classList.contains('is-top')) {
+        row.classList.toggle('is-dimmed-top', !match);
+      }
+    });
+  }
+
   function renderSummaryTable() {
     const grid = $('punct-multiples');
     if (!grid) return;
@@ -971,44 +1003,48 @@
       }
     });
 
-    let trackedModel = null;
-
-    function setTrackedModel(modelId) {
-      trackedModel = modelId || null;
-      grid.classList.toggle('is-tracking', Boolean(trackedModel));
-      grid.querySelectorAll('.hbar-row').forEach((row) => {
-        if (!trackedModel) {
-          row.classList.remove('is-tracked', 'is-dimmed-top');
-          return;
-        }
-        const match = row.dataset.pmodel === trackedModel;
-        row.classList.toggle('is-tracked', match);
-        if (row.classList.contains('is-top')) {
-          row.classList.toggle('is-dimmed-top', !match);
-        }
-      });
+    if (pinnedPunctModel) {
+      applyTrackedPunctModel(grid, pinnedPunctModel);
     }
 
     // Bind hover strictly to the bar stacks (.punct-hbars), never empty header/grid margins
     grid.querySelectorAll('.punct-hbars').forEach((stack) => {
       stack.addEventListener('pointerleave', (e) => {
         if (e.pointerType === 'touch') return;
-        setTrackedModel(null);
+        applyTrackedPunctModel(grid, pinnedPunctModel);
       });
     });
 
     grid.querySelectorAll('.hbar-row').forEach((row) => {
       row.addEventListener('pointerenter', (e) => {
         if (e.pointerType === 'touch') return;
-        setTrackedModel(row.dataset.pmodel);
+        applyTrackedPunctModel(grid, row.dataset.pmodel);
       });
-      row.addEventListener('focus', () => setTrackedModel(row.dataset.pmodel));
-      row.addEventListener('blur', () => setTrackedModel(null));
+      // Only preview on keyboard focus; touch/mouse focus must not fight the click toggle
+      row.addEventListener('focus', () => {
+        if (row.matches(':focus-visible')) {
+          applyTrackedPunctModel(grid, row.dataset.pmodel);
+        }
+      });
+      row.addEventListener('blur', () => {
+        applyTrackedPunctModel(grid, pinnedPunctModel);
+      });
       row.addEventListener('click', () => {
-        const next = trackedModel === row.dataset.pmodel ? null : row.dataset.pmodel;
-        setTrackedModel(next);
+        const model = row.dataset.pmodel;
+        pinnedPunctModel = pinnedPunctModel === model ? null : model;
+        applyTrackedPunctModel(grid, pinnedPunctModel);
       });
     });
+
+    if (!punctOutsideBound) {
+      punctOutsideBound = true;
+      document.addEventListener('click', (e) => {
+        if (!pinnedPunctModel) return;
+        if (e.target.closest('.punct-hbars')) return;
+        pinnedPunctModel = null;
+        applyTrackedPunctModel($('punct-multiples'), null);
+      });
+    }
   }
 
   function applyLanguage(nextLang, pushUrl = false) {
@@ -1116,7 +1152,11 @@
     });
 
     let resizeTimer = 0;
+    let lastViewportWidth = window.innerWidth;
     window.addEventListener('resize', () => {
+      const nextWidth = window.innerWidth;
+      if (Math.abs(nextWidth - lastViewportWidth) <= 1) return;
+      lastViewportWidth = nextWidth;
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         renderChart(false);
@@ -1126,8 +1166,69 @@
     });
   }
 
+  function initXEmbed() {
+    const desktopSlot = $('about-embed-desktop');
+    const mobileSlot = $('about-embed-mobile');
+    if (!desktopSlot || !mobileSlot) return;
+
+    const mq = window.matchMedia('(max-width: 820px)');
+    let currentMode = null;
+
+    function buildTweetMarkup(isMobile) {
+      const widthAttr = isMobile ? '' : ' data-width="340"';
+      return [
+        `<blockquote class="twitter-tweet" data-dnt="true" data-theme="light"${widthAttr}>`,
+        '<p lang="en" dir="ltr">Gemini has been really good lately — both Neon and Carbon feel great to use, and my day-to-day experience has honestly started edging past GPT and Claude!<br><br>',
+        'Beyond being solid at work, it gives a ton of emotional validation and loves using exclamation marks in almost everything it says!<br><br>',
+        'Curiosity got the better of me, so I put together 60 everyday chat prompts and tested 9 models. I call it !!!Bench<br><br>',
+        'Looking at the results, Gemini 4 Carbon really does use them the most: 142 “!” across 60 replies!</p>',
+        '&mdash; Haoquan Zhang (@Haoquan03) ',
+        '<a href="https://x.com/Haoquan03/status/2127832225362411968?ref_src=twsrc%5Etfw">December 1, 2026</a>',
+        '</blockquote>'
+      ].join('');
+    }
+
+    function loadWidgets(target) {
+      if (window.twttr?.widgets?.load) {
+        window.twttr.widgets.load(target);
+        return;
+      }
+      if (!document.querySelector('script[data-x-widgets]')) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://platform.x.com/widgets.js';
+        script.charset = 'utf-8';
+        script.dataset.xWidgets = 'true';
+        script.addEventListener('load', () => {
+          window.twttr?.widgets?.load?.(target);
+        });
+        document.head.appendChild(script);
+      }
+    }
+
+    function mount() {
+      const mobile = mq.matches;
+      const mode = mobile ? 'mobile' : 'desktop';
+      if (mode === currentMode) return;
+      currentMode = mode;
+
+      desktopSlot.hidden = mobile;
+      mobileSlot.hidden = !mobile;
+      desktopSlot.replaceChildren();
+      mobileSlot.replaceChildren();
+
+      const activeSlot = mobile ? mobileSlot : desktopSlot;
+      activeSlot.innerHTML = buildTweetMarkup(mobile);
+      loadWidgets(activeSlot);
+    }
+
+    mount();
+    mq.addEventListener('change', mount);
+  }
+
   initReplayButton();
   bindEvents();
+  initXEmbed();
   applyLanguage(state.lang, false);
   if (!reducedMotion.matches && (!window.location.hash || window.location.hash === '#top')) {
     renderChart(true, 80);

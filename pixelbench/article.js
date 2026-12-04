@@ -332,8 +332,128 @@
 
   function sourceURL(path) { return window.PIXEL_IMAGES?.[path] || path; }
 
+  function initXEmbed() {
+    const desktopSlot = $('#x-embed-desktop');
+    const mobileSlot = $('#x-embed-mobile');
+    if (!desktopSlot || !mobileSlot) return;
+
+    const mq = window.matchMedia('(max-width: 1100px)');
+    const railSticky = $('.rail-sticky');
+    let resizeObserver = null;
+    let mutationObserver = null;
+    let currentMode = null;
+
+    function buildTweetMarkup(compact) {
+      const attrs = compact
+        ? 'class="twitter-tweet" data-dnt="true" data-theme="light" data-cards="hidden"'
+        : 'class="twitter-tweet" data-dnt="true" data-theme="light"';
+      return [
+        `<blockquote ${attrs}>`,
+        '<p lang="en" dir="ltr">The era of evaluating multimodal models with QA is over.<br>Use pixels instead. (0/7)<br><br>',
+        'QA only tests high-level text reasoning. SVG and CAD rely on symbolic shapes rendered by external engines. ',
+        'Neither tells us if a model can directly control or read raw pixels.<br><br>',
+        'We introduce… <a href="https://x.com/Haoquan03/status/2117657081981685860">pic.twitter.com/Qq8Zj7z2RR</a></p>',
+        '&mdash; Haoquan Zhang (@Haoquan03) ',
+        '<a href="https://x.com/Haoquan03/status/2117657081981685860?ref_src=twsrc%5Etfw">November 3, 2026</a>',
+        '</blockquote>'
+      ].join('');
+    }
+
+    function syncDesktopLayout() {
+      if (mq.matches) {
+        if (railSticky) railSticky.style.removeProperty('--rail-top');
+        return;
+      }
+      const frame = desktopSlot.querySelector('.x-post-frame');
+      const scaleEl = desktopSlot.querySelector('.x-post-scale');
+      if (frame && scaleEl) {
+        const railWidth = desktopSlot.clientWidth || 190;
+        const scale = Math.min(1, railWidth / 250);
+        const iframe = scaleEl.querySelector('iframe');
+        const contentHeight = Math.max(scaleEl.offsetHeight, iframe ? iframe.offsetHeight : 0);
+        scaleEl.style.setProperty('--x-scale', scale.toFixed(4));
+        frame.style.height = `${Math.ceil(contentHeight * scale)}px`;
+      }
+      if (railSticky) {
+        const totalH = railSticky.offsetHeight;
+        const maxTop = Math.max(20, window.innerHeight - totalH - 24);
+        railSticky.style.setProperty('--rail-top', `${Math.min(85, maxTop)}px`);
+      }
+    }
+
+    function loadWidgets(target) {
+      if (window.twttr?.widgets?.load) {
+        window.twttr.widgets.load(target);
+        return;
+      }
+      if (!document.querySelector('script[data-x-widgets]')) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://platform.x.com/widgets.js';
+        script.dataset.xWidgets = 'true';
+        script.addEventListener('load', () => {
+          window.twttr?.events?.bind?.('rendered', syncDesktopLayout);
+          window.twttr?.widgets?.load?.(target);
+        });
+        document.head.appendChild(script);
+      }
+    }
+
+    function mount() {
+      const mobile = mq.matches;
+      const mode = mobile ? 'mobile' : 'desktop';
+      if (mode === currentMode) {
+        syncDesktopLayout();
+        return;
+      }
+      currentMode = mode;
+
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+      if (mutationObserver) {
+        mutationObserver.disconnect();
+        mutationObserver = null;
+      }
+
+      desktopSlot.hidden = mobile;
+      mobileSlot.hidden = !mobile;
+      desktopSlot.replaceChildren();
+      mobileSlot.replaceChildren();
+
+      const activeSlot = mobile ? mobileSlot : desktopSlot;
+      const markup = buildTweetMarkup(!mobile);
+      if (mobile) {
+        activeSlot.innerHTML = markup;
+      } else {
+        activeSlot.innerHTML = `<div class="x-post-frame"><div class="x-post-scale">${markup}</div></div>`;
+        const scaleEl = activeSlot.querySelector('.x-post-scale');
+        if (scaleEl && 'ResizeObserver' in window) {
+          resizeObserver = new ResizeObserver(syncDesktopLayout);
+          resizeObserver.observe(scaleEl);
+          mutationObserver = new MutationObserver(() => {
+            scaleEl.querySelectorAll('iframe, .twitter-tweet-rendered').forEach(node => {
+              resizeObserver.observe(node);
+            });
+            syncDesktopLayout();
+          });
+          mutationObserver.observe(scaleEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+        }
+        syncDesktopLayout();
+      }
+      loadWidgets(activeSlot);
+    }
+
+    mount();
+    mq.addEventListener('change', mount);
+    window.addEventListener('resize', syncDesktopLayout, { passive: true });
+    document.addEventListener('languagechange', () => requestAnimationFrame(syncDesktopLayout));
+  }
+
   initCitation();
   initContents();
+  initXEmbed();
   const dataPromise = loadJSON('assets/data.json');
   window.startHeroIntro?.(dataPromise, loadRaster);
   dataPromise.then(async data => {

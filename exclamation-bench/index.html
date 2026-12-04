@@ -22,9 +22,9 @@
   <meta name="twitter:image" content="https://haoquanzhang.github.io/exclamation-bench/og-card.png?v=20261202">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../pixelbench/assets/fonts/charter-roman.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261201-gh">
+  <link rel="stylesheet" href="styles.css?v=20261204-embed">
   <script defer src="data/summary-data.js?v=20261201-clean"></script>
-  <script defer src="app.js?v=20261201-clean"></script>
+  <script defer src="app.js?v=20261204-embed"></script>
   <script defer src="data/responses-data.js?v=20261201-clean"></script>
 </head>
 <body id="top">
@@ -91,7 +91,48 @@
 
     <!-- Below-the-Fold Sections -->
     <div class="below-fold">
-      <!-- 1. Pre-Exclamation Sense-Group Radial Constellation -->
+      <!-- 1. Brief Note & Open Data -->
+      <section class="clean-section" id="about">
+        <div class="about-layout">
+          <div class="about-main">
+            <div class="section-head">
+              <h2 data-en="About This Little Study" data-zh="关于这个小实验">About This Little Study</h2>
+            </div>
+
+            <div class="note-prose" data-copy="en">
+              <p>
+                Lately, while using Gemini for work, I noticed how often it gives emotional validation and uses exclamation marks. I got curious how other models compare in everyday conversation.
+              </p>
+              <p>
+                I ran 9 models on 60 English everyday chat prompts (10 each across casual chat, good news, emotional support, practical advice, everyday explainers, and social messages) with zero <code>!</code> in any prompt, no system prompt, and <code>temperature = 1</code>—<strong>540 replies</strong> in total. Only final reply text is counted, with code blocks and URLs stripped.
+              </p>
+              <p>
+                Gemini 4 Carbon used the most by far: <strong>142 exclamation marks</strong> across 60 replies (73.3% of replies), appearing even in casual chat and practical advice. Claude Opus 5.5 was the most restrained, with 12 exclamation marks and <strong>0 em-dashes</strong> across the set. Raw data and scoring scripts are available on GitHub below.
+              </p>
+            </div>
+
+            <div class="note-prose" data-copy="zh">
+              <p>
+                最近用 Gemini 干活的时候，发现它很会给情绪价值，经常肯定人，也特别爱用感叹号。就顺手测了一下，看看其他模型在日常聊天里是什么习惯。
+              </p>
+              <p>
+                一共找了 60 道不含感叹号的英文日常聊天题（闲聊、好消息、安慰、实用建议、知识解释、社交写作各 10 题），不加 system prompt，<code>temperature = 1</code>，逐题单轮测了 9 个模型，共 <strong>540 条回答</strong>。只统计正文里的标点，排除了代码块和链接。
+              </p>
+              <p>
+                测下来 Gemini 4 Carbon 用得最多，60 题里一共 <strong>142 个感叹号</strong>（73.3% 的回答里都有），普通闲聊和给建议时也经常带“！”。另一边 Claude Opus 5.5 最克制，总共 12 个感叹号，而且这 60 题里一个破折号（<code>—</code>）都没出现。原始数据和统计脚本都放在下面的 GitHub 仓库里。
+              </p>
+            </div>
+
+            <div class="data-links" aria-label="Code and raw data">
+              <a href="https://github.com/HaoquanZhang/HaoquanZhang.github.io/tree/main/exclamation-bench" target="_blank" rel="noopener noreferrer" data-en="GitHub (Prompts, Data &amp; Code) ↗" data-zh="GitHub（提示词、数据与代码）↗">GitHub (Prompts, Data &amp; Code) ↗</a>
+            </div>
+          </div>
+
+          <div class="about-embed" id="about-embed-desktop" aria-label="Original X post" hidden></div>
+        </div>
+      </section>
+
+      <!-- 2. Pre-Exclamation Sense-Group Radial Constellation -->
       <section class="clean-section phrases-section" id="phrases">
         <aside class="phrase-sidebar" aria-label="Select model">
           <div class="phrase-model-list" id="phrase-model-list" role="listbox" aria-label="Models"></div>
@@ -113,7 +154,7 @@
         </div>
       </section>
 
-      <!-- 2. Side-by-Side Response Reader -->
+      <!-- 3. Side-by-Side Response Reader -->
       <section class="clean-section" id="examples">
         <div class="section-head">
           <h2 data-en="Same Prompt, Two Voices" data-zh="同一道题，两种语气">Same Prompt, Two Voices</h2>
@@ -164,7 +205,7 @@
         </div>
       </section>
 
-      <!-- 3. 3x2 Horizontal Bar Sub-Charts for Six Core Punctuation Marks -->
+      <!-- 4. 3x2 Horizontal Bar Sub-Charts for Six Core Punctuation Marks -->
       <section class="clean-section" id="details">
         <div class="section-head">
           <h2 data-en="Six Other Marks, per 1,000 Characters" data-zh="另外六种标点（每千字符频率）">Six Other Marks, per 1,000 Characters</h2>
@@ -174,48 +215,8 @@
         <div class="punct-multiples" id="punct-multiples"></div>
       </section>
 
-      <!-- 4. Brief Note & Open Data -->
-      <section class="clean-section" id="about">
-        <div class="section-head">
-          <h2 data-en="About This Little Study" data-zh="关于这个小实验">About This Little Study</h2>
-        </div>
-
-        <div class="note-prose" data-copy="en">
-          <p>
-            Lately, while using Gemini for work, I noticed how often it gives emotional validation and uses exclamation marks. I got curious how other models compare in everyday conversation.
-          </p>
-          <p>
-            I ran 9 models on 60 English everyday chat prompts (10 each across casual chat, good news, emotional support, practical advice, everyday explainers, and social messages) with zero <code>!</code> in any prompt, no system prompt, and <code>temperature = 1</code>—<strong>540 replies</strong> in total. Only final reply text is counted, with code blocks and URLs stripped.
-          </p>
-          <p>
-            Gemini 4 Carbon used the most by far: <strong>142 exclamation marks</strong> across 60 replies (73.3% of replies), appearing even in casual chat and practical advice. Claude Opus 5.5 was the most restrained, with 12 exclamation marks and <strong>0 em-dashes</strong> across the set. Raw data and scoring scripts are linked below.
-          </p>
-        </div>
-
-        <div class="note-prose" data-copy="zh">
-          <p>
-            最近用 Gemini 干活的时候，发现它很会给情绪价值，经常肯定人，也特别爱用感叹号。就顺手测了一下，看看其他模型在日常聊天里是什么习惯。
-          </p>
-          <p>
-            一共找了 60 道不含感叹号的英文日常聊天题（闲聊、好消息、安慰、实用建议、知识解释、社交写作各 10 题），不加 system prompt，<code>temperature = 1</code>，逐题单轮测了 9 个模型，共 <strong>540 条回答</strong>。只统计正文里的标点，排除了代码块和链接。
-          </p>
-          <p>
-            测下来 Gemini 4 Carbon 用得最多，60 题里一共 <strong>142 个感叹号</strong>（73.3% 的回答里都有），普通闲聊和给建议时也经常带“！”。另一边 Claude Opus 5.5 最克制，总共 12 个感叹号，而且这 60 题里一个破折号（<code>—</code>）都没出现。原始数据和统计脚本都在下面，可以直接下载。
-          </p>
-        </div>
-
-        <div class="data-links" aria-label="Code and raw data">
-          <a href="https://github.com/HaoquanZhang/HaoquanZhang.github.io/tree/main/exclamation-bench" target="_blank" rel="noopener noreferrer">GitHub (Prompts &amp; Code) ↗</a>
-          <a href="prompts.jsonl" download>prompts.jsonl ↓</a>
-          <a href="prompts_zh.jsonl" download>prompts_zh.jsonl ↓</a>
-          <a href="run_bench.py" download>run_bench.py ↓</a>
-          <a href="analyze.py" download>analyze.py ↓</a>
-          <a href="scored_responses.jsonl" download>scored_responses.jsonl ↓</a>
-          <a href="leaderboard.csv" download>leaderboard.csv ↓</a>
-          <a href="category_results.csv" download>category_results.csv ↓</a>
-          <a href="summary.json" download>summary.json ↓</a>
-        </div>
-      </section>
+      <!-- Mobile-only tail X post embed -->
+      <section class="clean-section about-embed about-embed--tail" id="about-embed-mobile" aria-label="Original X post" hidden></section>
     </div>
   </main>
 

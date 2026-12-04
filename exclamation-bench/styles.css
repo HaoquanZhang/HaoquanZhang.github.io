@@ -167,10 +167,12 @@ html[lang="zh-CN"] [data-copy="en"] {
   transition: color var(--dur) var(--ease);
 }
 
-.back-link:hover,
-.chrome-link:hover,
-.lang-toggle:hover {
-  color: var(--grey-dark);
+@media (hover: hover) and (pointer: fine) {
+  .back-link:hover,
+  .chrome-link:hover,
+  .lang-toggle:hover {
+    color: var(--grey-dark);
+  }
 }
 
 .hero-center {
@@ -273,8 +275,10 @@ html[lang="zh-CN"] .section-head h2 {
   transition: color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 
-.metric-pill:hover {
-  color: var(--fg);
+@media (hover: hover) and (pointer: fine) {
+  .metric-pill:hover {
+    color: var(--fg);
+  }
 }
 
 .metric-pill.is-active {
@@ -311,8 +315,10 @@ html[lang="zh-CN"] .section-head h2 {
   transition: color var(--dur) var(--ease);
 }
 
-.chart-replay-btn:hover {
-  color: var(--grey-dark);
+@media (hover: hover) and (pointer: fine) {
+  .chart-replay-btn:hover {
+    color: var(--grey-dark);
+  }
 }
 
 .chart-replay-btn svg {
@@ -388,9 +394,11 @@ html[lang="zh-CN"] .section-head h2 {
   transition: color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
-.bang-col:hover .bang-col__val {
-  color: var(--fg);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .bang-col:hover .bang-col__val {
+    color: var(--fg);
+    transform: translateY(-2px);
+  }
 }
 
 .bang-col.is-leader .bang-col__val {
@@ -427,8 +435,10 @@ html[lang="zh-CN"] .section-head h2 {
   transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
-.bang-col:hover .bang-col__dot {
-  transform: scale(1.1);
+@media (hover: hover) and (pointer: fine) {
+  .bang-col:hover .bang-col__dot {
+    transform: scale(1.1);
+  }
 }
 
 .bang-col.is-leader .bang-col__dot,
@@ -515,10 +525,10 @@ html[lang="zh-CN"] .section-head h2 {
   .phrase-model-list:has(.phrase-model-btn:hover) .phrase-model-btn:not(:hover):not(.is-active) {
     opacity: 0.48;
   }
-}
 
-.phrase-model-btn:hover {
-  color: var(--fg);
+  .phrase-model-btn:hover {
+    color: var(--fg);
+  }
 }
 
 .phrase-model-btn.is-active {
@@ -575,10 +585,6 @@ html[lang="zh-CN"] .section-head h2 {
   transition: transform var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
-.hub-btn:hover {
-  transform: translate(-50%, -50%) scale(1.04);
-}
-
 /* Center Model Name in Helvetica */
 .hub-btn__name {
   font: 700 23px/1.2 var(--helvetica);
@@ -588,19 +594,11 @@ html[lang="zh-CN"] .section-head h2 {
   transition: color var(--dur) var(--ease);
 }
 
-.hub-btn:hover .hub-btn__name {
-  color: var(--accent);
-}
-
 .hub-btn__hint {
   font: 400 12px/1.3 var(--cambria);
   color: var(--grey);
   white-space: nowrap;
   transition: color var(--dur) var(--ease);
-}
-
-.hub-btn:hover .hub-btn__hint {
-  color: var(--grey-dark);
 }
 
 .phrase-item {
@@ -615,8 +613,22 @@ html[lang="zh-CN"] .section-head h2 {
   will-change: transform, opacity;
 }
 
-.phrase-item:hover {
-  color: var(--fg);
+@media (hover: hover) and (pointer: fine) {
+  .hub-btn:hover {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+
+  .hub-btn:hover .hub-btn__name {
+    color: var(--accent);
+  }
+
+  .hub-btn:hover .hub-btn__hint {
+    color: var(--grey-dark);
+  }
+
+  .phrase-item:hover {
+    color: var(--fg);
+  }
 }
 
 .phrase-item--freq {
@@ -682,7 +694,6 @@ html[lang="zh-CN"] .section-head h2 {
   transition: border-color var(--dur) var(--ease);
 }
 
-.clean-select:hover,
 .clean-select:focus {
   border-bottom-color: var(--fg);
 }
@@ -697,10 +708,6 @@ html[lang="zh-CN"] .section-head h2 {
   color: var(--grey);
   white-space: nowrap;
   transition: color var(--dur) var(--ease);
-}
-
-.text-action:hover {
-  color: var(--fg);
 }
 
 .quick-picks {
@@ -719,10 +726,24 @@ html[lang="zh-CN"] .section-head h2 {
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
-.quick-pick:hover,
 .quick-pick.is-active {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .clean-select:hover {
+    border-bottom-color: var(--fg);
+  }
+
+  .text-action:hover {
+    color: var(--fg);
+  }
+
+  .quick-pick:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
 }
 
 .prompt-quote {
@@ -923,6 +944,9 @@ html[lang="zh-CN"] .section-head h2 {
   gap: 8px;
   padding: 2px 0;
   text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: opacity var(--dur) var(--ease);
 }
 
@@ -1000,7 +1024,62 @@ html[lang="zh-CN"] .section-head h2 {
   font-weight: 700;
 }
 
-/* Concise Methodology Note & Raw Data Links */
+/* Concise Methodology Note, Open Data Link & Embedded X Post */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 44px;
+  align-items: start;
+}
+
+.about-main {
+  min-width: 0;
+}
+
+.about-embed {
+  min-width: 0;
+}
+
+.about-embed--tail {
+  display: flex;
+  justify-content: center;
+}
+
+.about-embed .twitter-tweet,
+.about-embed .twitter-tweet-rendered {
+  margin: 0 !important;
+  max-width: 100% !important;
+}
+
+.about-embed--tail .twitter-tweet,
+.about-embed--tail .twitter-tweet-rendered {
+  margin: 0 auto !important;
+  max-width: 550px !important;
+}
+
+/* Styled fallback card before X widgets.js upgrades or when offline */
+.about-embed blockquote.twitter-tweet {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-family: var(--cambria);
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--sub);
+}
+
+.about-embed blockquote.twitter-tweet p {
+  margin: 0 0 10px;
+  color: var(--fg);
+}
+
+.about-embed blockquote.twitter-tweet a {
+  color: var(--accent-deep);
+  border-bottom: 1px solid var(--line);
+}
+
 .note-prose p {
   margin: 0 0 14px;
   font-family: var(--cambria);
@@ -1021,9 +1100,11 @@ html[lang="zh-CN"] .section-head h2 {
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
-.note-prose a:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .note-prose a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
 }
 
 .data-links {
@@ -1041,9 +1122,11 @@ html[lang="zh-CN"] .section-head h2 {
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
-.data-links a:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .data-links a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
 }
 
 /* Minimal Footer */
@@ -1074,8 +1157,10 @@ html[lang="zh-CN"] .section-head h2 {
   color: #000000;
 }
 
-.site-footer a:hover {
-  color: var(--fg);
+@media (hover: hover) and (pointer: fine) {
+  .site-footer a:hover {
+    color: var(--fg);
+  }
 }
 
 /* Responsive Breakpoints */
@@ -1123,6 +1208,23 @@ html[lang="zh-CN"] .section-head h2 {
 
   .bang-col__l2 {
     font-size: 9px;
+  }
+}
+
+@media (max-width: 820px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  #about-embed-desktop {
+    display: none !important;
+  }
+}
+
+@media (min-width: 821px) {
+  #about-embed-mobile {
+    display: none !important;
   }
 }
 
@@ -1224,8 +1326,8 @@ html[lang="zh-CN"] .section-head h2 {
   .hero-unit {
     width: 100%;
     margin: 14px 0 0;
-    padding-right: 36px;
-    text-align: left;
+    padding: 0 36px;
+    text-align: center;
     font-size: 12.5px;
   }
 
@@ -1235,6 +1337,7 @@ html[lang="zh-CN"] .section-head h2 {
 
   .clean-section {
     padding: 42px 0;
+    scroll-margin-top: 12px;
   }
 
   .section-head {
