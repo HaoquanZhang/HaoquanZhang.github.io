@@ -404,8 +404,9 @@ html[lang="zh-CN"] .prose p,html[lang="zh-CN"] .prose li{font-size:18px;line-hei
 .x-post-frame{position:relative;width:100%;overflow:hidden}
 .x-post-scale{width:250px;transform:scale(var(--x-scale,.76));transform-origin:top left}
 .x-post-slot--desktop .twitter-tweet,.x-post-slot--desktop .twitter-tweet-rendered{margin:0!important}
-.x-post-slot--mobile{width:min(550px,calc(100% - 48px));margin:0 auto 56px;display:flex;justify-content:center}
-.x-post-slot--mobile .twitter-tweet,.x-post-slot--mobile .twitter-tweet-rendered{margin:0 auto!important;max-width:550px!important}
+.x-post-slot--mobile{width:min(640px,calc(100% - 48px));margin:0 auto 56px}
+.x-post-heading{margin:0 0 12px;font-size:18px;line-height:1.5;font-weight:400;color:var(--ink)}
+.x-post-slot--mobile .twitter-tweet,.x-post-slot--mobile .twitter-tweet-rendered{margin:0!important;max-width:550px!important}
 .x-post-slot blockquote.twitter-tweet{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px;line-height:1.58;color:var(--ink)}
 .x-post-slot blockquote.twitter-tweet p{margin:0 0 10px}
 .x-post-slot blockquote.twitter-tweet a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}

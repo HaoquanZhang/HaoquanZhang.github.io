@@ -1041,8 +1041,7 @@ html[lang="zh-CN"] .section-head h2 {
 }
 
 .about-embed--tail {
-  display: flex;
-  justify-content: center;
+  display: block;
 }
 
 .about-embed .twitter-tweet,
@@ -1053,7 +1052,7 @@ html[lang="zh-CN"] .section-head h2 {
 
 .about-embed--tail .twitter-tweet,
 .about-embed--tail .twitter-tweet-rendered {
-  margin: 0 auto !important;
+  margin: 0 !important;
   max-width: 550px !important;
 }
 

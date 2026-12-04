@@ -1218,7 +1218,12 @@
       mobileSlot.replaceChildren();
 
       const activeSlot = mobile ? mobileSlot : desktopSlot;
-      activeSlot.innerHTML = buildTweetMarkup(mobile);
+      const markup = buildTweetMarkup(mobile);
+      if (mobile) {
+        activeSlot.innerHTML = `<div class="section-head"><h2 data-en="Discuss with us on X" data-zh="在 X 上一起聊聊">${esc(t('在 X 上一起聊聊', 'Discuss with us on X'))}</h2></div>${markup}`;
+      } else {
+        activeSlot.innerHTML = markup;
+      }
       loadWidgets(activeSlot);
     }
 

@@ -425,7 +425,8 @@
       const activeSlot = mobile ? mobileSlot : desktopSlot;
       const markup = buildTweetMarkup(!mobile);
       if (mobile) {
-        activeSlot.innerHTML = markup;
+        activeSlot.innerHTML = `<h2 class="x-post-heading" data-en="Discuss with us on X" data-zh="在 X 上和我们讨论">Discuss with us on X</h2>${markup}`;
+        window.PB?.translate?.(activeSlot);
       } else {
         activeSlot.innerHTML = `<div class="x-post-frame"><div class="x-post-scale">${markup}</div></div>`;
         const scaleEl = activeSlot.querySelector('.x-post-scale');
