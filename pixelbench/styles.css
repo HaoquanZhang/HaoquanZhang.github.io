@@ -417,7 +417,7 @@ html[lang="zh-CN"] .prose p,html[lang="zh-CN"] .prose li{font-size:18px;line-hei
 }
 
 /* Native X post embed: persistent bottom-left rail on desktop, article footer on <= 1100px. */
-.x-post-slot--desktop{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.x-post-slot--desktop{margin-top:16px}
 .x-post-frame{position:relative;width:100%;overflow:hidden}
 .x-post-scale{width:250px;transform:scale(var(--x-scale,.76));transform-origin:top left}
 .x-post-slot--desktop .twitter-tweet,.x-post-slot--desktop .twitter-tweet-rendered{margin:0!important}
