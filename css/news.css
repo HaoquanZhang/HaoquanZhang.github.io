@@ -14,51 +14,48 @@
   white-space: nowrap;
 }
 
-/* Collapsible archive container */
+/* Clip the reveal without cutting off desktop dates in the left gutter. */
 .news-archive {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition:
-    grid-template-rows 0.24s cubic-bezier(0.4, 0, 0.2, 1),
-    visibility 0s 0.24s;
-}
-
-/* Clip vertically during collapse/expand without clipping left-gutter .news-date */
-.news-archive__inner {
-  min-height: 0;
+  height: 0;
   padding-left: 180px;
   margin-left: -180px;
   overflow: hidden;
+  overflow: clip;
+  visibility: hidden;
+  transition:
+    height 0.24s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s 0.24s;
+}
+
+/* Keep the measured content at its natural height throughout the reveal. */
+.news-archive__inner {
+  display: flow-root;
 }
 
 .news-archive.is-expanded {
-  grid-template-rows: 1fr;
+  height: var(--news-archive-height, auto);
   visibility: visible;
   transition:
-    grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s;
 }
 
-/* Soft Focus reveal: stays airy while blurred, sharpens as opacity deepens */
+/* Stagger the fade and slide without repainting a blur on each row. */
 .news-archive .news-item {
+  --news-delay: min(calc(var(--news-index, 0) * 28ms), 112ms);
   opacity: 0;
-  filter: blur(3.5px);
   transform: translateY(5px);
   transition:
     opacity 0.14s ease,
-    filter 0.16s ease,
     transform 0.18s ease;
 }
 
 .news-archive.is-expanded .news-item {
   opacity: 1;
-  filter: blur(0);
-  transform: none;
+  transform: translateY(0);
   transition:
-    opacity 0.42s cubic-bezier(0.55, 0, 0.25, 1) calc(var(--news-index, 0) * 55ms + 70ms),
-    filter 0.32s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--news-index, 0) * 55ms + 50ms),
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--news-index, 0) * 55ms + 50ms);
+    opacity 0.32s cubic-bezier(0.55, 0, 0.25, 1) var(--news-delay),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--news-delay);
 }
 
 .news-toggle {
@@ -100,7 +97,7 @@
 }
 
 @media (max-width: 600px) {
-  .news-archive__inner {
+  .news-archive {
     padding-left: 0;
     margin-left: 0;
   }
@@ -112,7 +109,6 @@
   .news-toggle,
   .news-toggle::after {
     transition: none !important;
-    filter: none !important;
     transform: none !important;
   }
 }

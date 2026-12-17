@@ -734,6 +734,30 @@ function initNews() {
   toggle.className = 'news-toggle';
   toggle.setAttribute('aria-controls', archive.id);
   let expanded = false;
+  let archiveHeight;
+
+  function cacheArchiveHeight(height) {
+    archiveHeight = height;
+    archive.style.setProperty('--news-archive-height', `${height}px`);
+  }
+
+  // Measure before interaction and refresh if fonts or the viewport reflow the rows.
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(([entry]) => cacheArchiveHeight(entry.contentRect.height));
+    observer.observe(archiveInner);
+  }
+
+  const images = archiveInner.querySelectorAll('img');
+  if (images.length) {
+    const decodeImages = () => images.forEach(image => image.decode?.().catch(() => {}));
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(decodeImages);
+    } else if (document.readyState === 'complete') {
+      window.setTimeout(decodeImages, 0);
+    } else {
+      window.addEventListener('load', decodeImages, { once: true });
+    }
+  }
 
   function updateNews() {
     archive.classList.toggle('is-expanded', expanded);
@@ -744,6 +768,12 @@ function initNews() {
   }
 
   toggle.addEventListener('click', function() {
+    if (!expanded && archiveHeight === undefined && 'ResizeObserver' in window) {
+      // A first click can arrive before the initial observer notification.
+      cacheArchiveHeight(archiveInner.getBoundingClientRect().height);
+    } else if (expanded && archive.contains(document.activeElement)) {
+      toggle.focus({ preventScroll: true });
+    }
     expanded = !expanded;
     updateNews();
   });
