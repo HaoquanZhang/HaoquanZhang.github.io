@@ -657,6 +657,14 @@ hr {
   white-space: nowrap;
 }
 
+/* Keep horizontal scrolling inside the plots, not on the entire page. */
+@media (max-width: 349px) {
+  .name-info__names {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+}
+
 .name-info__en,
 .name-info__cn {
   display: inline;

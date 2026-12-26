@@ -1,0 +1,335 @@
+/* Use the homepage face, with a local Latin fallback for the scores. */
+@font-face {
+  font-family: 'Leaderboard Geist';
+  src: url('../fonts/geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+#Leaderboards .section-anchor__mark {
+  background: currentColor;
+  mask: url('../images/iris-logo.svg') center / contain no-repeat;
+}
+
+.leaderboard {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --plot-height: 174px;
+  --caption: 62px;
+  --slot: 50px;
+  margin: 8px 20px 0;
+  scroll-margin-top: 86px;
+  font-family: 'Geist', 'Leaderboard Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #222;
+}
+
+.leaderboard + .leaderboard {
+  margin-top: 30px;
+}
+
+.lb-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lb-heading h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+
+.lb-count,
+.lb-note {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #727272;
+}
+
+.lb-count {
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #f4f4f4;
+  color: #606060;
+}
+
+.lb-metrics {
+  position: relative;
+  display: flex;
+  padding: 3px;
+  margin-left: auto;
+  border-radius: 24px;
+  background: #f2f2f3;
+  color: #676767;
+}
+
+.lb-metrics::before {
+  content: '';
+  position: absolute;
+  inset: 3px auto 3px 0;
+  width: var(--width);
+  transform: translateX(var(--left));
+  background: white;
+  border-radius: inherit;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+  transition: transform 540ms var(--ease), width 540ms var(--ease);
+}
+
+.lb-metrics label {
+  position: relative;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: inherit;
+  transition: color 180ms ease;
+}
+
+.lb-metrics input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+.lb-metrics label:hover,
+.lb-metrics label:has(:checked) {
+  color: #181818;
+}
+
+.lb-metrics label:has(:focus-visible),
+.lb-plot li:focus-visible {
+  outline: 1px solid #999;
+  outline-offset: 1px;
+}
+
+.lb-readout {
+  height: 30px;
+  font-size: 12px;
+  line-height: 30px;
+  text-align: center;
+  color: #555;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Let the plots use a little of the paper-preview gutters on wide screens. */
+.lb-scroll {
+  margin-inline: clamp(-66px, (694px - 100vw) / 2, 0px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ddd transparent;
+}
+
+.lb-plot {
+  position: relative;
+  height: calc(var(--plot-height) + var(--caption));
+  min-width: calc(var(--slot) * var(--columns));
+  margin: 3px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-plot::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 var(--caption);
+  height: 1px;
+  background: #dadbdd;
+}
+
+.lb-plot li {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: calc(100% / var(--shown));
+  cursor: default;
+  text-align: center;
+  transition: opacity 180ms var(--ease);
+}
+
+/* Extend the hit area only around the bar, score, and caption. */
+.lb-plot li::before {
+  content: '';
+  position: absolute;
+  inset: -8px 0 0;
+}
+
+.lb-plot .is-short::before {
+  top: -24px;
+}
+
+.lb-plot:has(.is-active) li:not(.is-active) {
+  opacity: 0.54;
+}
+
+.lb-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 69%;
+  height: calc(var(--plot-height) * var(--level, 0));
+  margin: auto;
+  background: var(--color);
+  border-radius: 5px 5px 0 0;
+}
+
+.lb-bar b {
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-shadow: 0 0 2px rgb(0 0 0 / 32%), 0 1px 2px rgb(0 0 0 / 24%);
+}
+
+@media (prefers-contrast: more) {
+  .lb-bar {
+    background: color-mix(in srgb, var(--color) 68%, black);
+  }
+}
+
+.is-short .lb-bar b {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  color: #242424;
+  text-shadow: none;
+}
+
+.lb-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--caption);
+  padding-top: 9px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.lb-caption img {
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+.lb-caption strong {
+  font: 600 11.5px/1.35 'Geist', 'Leaderboard Geist', sans-serif;
+}
+
+.lb-caption small {
+  font-size: 10.5px;
+  color: #565962;
+}
+
+.lb-plot.is-waiting {
+  visibility: hidden;
+}
+
+.lb-plot.is-entering .lb-caption,
+.lb-plot.is-entering .lb-bar b {
+  animation: lb-label-in 220ms ease-out var(--delay) backwards;
+}
+
+.lb-plot.is-entering .lb-bar b {
+  animation-delay: calc(var(--delay) + 90ms);
+}
+
+@keyframes lb-label-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .leaderboard {
+    --plot-height: 150px;
+    --slot: 59px;
+    margin-top: 6px;
+  }
+
+  .lb-heading h3 {
+    font-size: 17px;
+  }
+
+  .lb-scroll {
+    margin-inline: -20px;
+    padding-inline: 14px;
+  }
+
+  .lb-readout {
+    height: 26px;
+    font-size: 11px;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: 580px) {
+  .lb-heading {
+    display: grid;
+    grid-template-columns: max-content max-content 1fr;
+  }
+
+  .lb-metrics {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin: 2px 0 0;
+  }
+
+  .lb-metrics label {
+    font-size: clamp(10.5px, 3vw, 12px);
+    padding: 6px clamp(6px, 2.5vw, 12px);
+  }
+}
+
+/* On phones the visible brand already links to the same target as About. */
+@media (max-width: 440px) {
+  .site-nav__links a[href="#Top"] {
+    display: none;
+  }
+
+  .site-nav__links {
+    gap: clamp(6px, 10vw - 30px, 11px);
+  }
+
+  .site-nav__links a {
+    font-size: clamp(10px, 2.8vw, 11px);
+  }
+}
+
+@media (max-width: 359px) {
+  .site-nav__inner,
+  .site-nav.is-floating .site-nav__inner {
+    padding-inline: 10px;
+  }
+
+  .site-nav__brand {
+    flex: 0 0 18px;
+    height: 18px;
+    text-indent: 100%;
+    overflow: hidden;
+    background: url('../images/iris-logo.svg') center / contain no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-metrics::before,
+  .lb-metrics label,
+  .lb-plot li {
+    transition: none;
+  }
+
+  .lb-plot.is-entering .lb-caption,
+  .lb-plot.is-entering .lb-bar b {
+    animation: none;
+  }
+}
