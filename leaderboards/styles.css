@@ -97,12 +97,12 @@
 
 .leaderboard {
   --plot-height: clamp(166px, min(24vw, 50vh - 250px), 236px);
-  --caption: 72px;
+  --caption: 90px;
   scroll-margin-top: 76px;
 }
 
 .leaderboard + .leaderboard {
-  margin-top: 40px;
+  margin-top: 22px;
 }
 
 .lb-heading {
@@ -275,6 +275,43 @@
   color: var(--ink);
 }
 
+/* Rank improves to the left on desktop and upward in the stacked layout. */
+.lb-delta {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  animation: lb-label-in 220ms ease-out 480ms backwards,
+             lb-delta-out 360ms ease-in-out 3700ms forwards;
+}
+
+.lb-delta svg {
+  width: 1em;
+  height: 1em;
+}
+
+.lb-delta.is-up {
+  color: #078549;
+}
+
+.lb-delta.is-up svg {
+  transform: rotate(180deg);
+}
+
+.lb-delta.is-down {
+  color: #cf343e;
+  flex-direction: row-reverse;
+}
+
+@keyframes lb-delta-out {
+  to { opacity: 0; }
+}
+
 .lb-caption {
   display: flex;
   flex-direction: column;
@@ -361,7 +398,7 @@
 
   .leaderboard {
     --caption: clamp(96px, 28vw, 136px);
-    --row: clamp(40px, 10.5vw, 46px);
+    --row: clamp(50px, 13vw, 54px);
     scroll-margin-top: 66px;
   }
 
@@ -427,6 +464,8 @@
     flex: 0 0 var(--caption);
     height: auto;
     grid-template-columns: 20px 1fr;
+    /* Keep the two name lines fixed as the temporary third line fades. */
+    grid-template-rows: auto auto 6px;
     column-gap: 8px;
     padding: 0;
     line-height: 1.25;
@@ -453,6 +492,26 @@
   .is-short .lb-bar b {
     bottom: auto;
     left: calc(100% + 7px);
+  }
+
+  .lb-delta {
+    grid-column: 2;
+    align-self: start;
+    margin-top: 1px;
+    gap: 2px;
+    font-size: 11px;
+  }
+
+  .lb-delta.is-up svg {
+    transform: rotate(-90deg);
+  }
+
+  .lb-delta.is-down {
+    flex-direction: row;
+  }
+
+  .lb-delta.is-down svg {
+    transform: rotate(90deg);
   }
 }
 
@@ -501,5 +560,9 @@
   .lb-plot.is-entering .lb-caption,
   .lb-plot.is-entering .lb-bar b {
     animation: none;
+  }
+
+  .lb-delta {
+    animation: lb-delta-out 0s 3s forwards;
   }
 }

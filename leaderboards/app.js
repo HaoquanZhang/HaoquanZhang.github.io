@@ -26,6 +26,23 @@ function createEntry(id, scores) {
   return { el, scores, name: `${name} ${variant}`, number: el.querySelector('b') };
 }
 
+function showRankChange(entry, change, previousMetric) {
+  entry.el.querySelector('.lb-delta')?.remove();
+  entry.el.removeAttribute('aria-description');
+  if (!change) return;
+
+  const places = Math.abs(change);
+  const marker = document.createElement('span');
+  marker.className = `lb-delta ${change > 0 ? 'is-up' : 'is-down'}`;
+  marker.innerHTML = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor"
+    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 2l4 4-4 4"/>
+  </svg>${places}`;
+  entry.el.querySelector('.lb-caption').append(marker);
+  entry.el.setAttribute('aria-description',
+    `${change > 0 ? 'Up' : 'Down'} ${places} ${places === 1 ? 'place' : 'places'} from ${previousMetric.label}.`);
+}
+
 function initLeaderboard(board) {
   const { metrics, scores } = benchmarks[board.id];
   const entries = Object.entries(scores).map(([id, values]) => createEntry(id, values));
@@ -103,6 +120,9 @@ function initLeaderboard(board) {
 
   let observer;
   let frame;
+  let previousMetric;
+  let previousRanks = new Map();
+
   function render(entering = false) {
     observer?.disconnect();
     cancelAnimationFrame(frame);
@@ -130,7 +150,11 @@ function initLeaderboard(board) {
       c.el.tabIndex = i === 0 ? 0 : -1;
       const value = score.toFixed(metric.digits) + (metric.unit || '');
       c.el.setAttribute('aria-label', `${c.name} · ${metric.label} ${value}`);
+      showRankChange(c, (previousRanks.get(c) ?? i) - i, previousMetric);
     });
+    // Compare settled bar positions, never an intermediate frame or a missing result.
+    previousRanks = new Map(ranked.map((entry, i) => [entry, i]));
+    previousMetric = metric;
     plot.replaceChildren(...ranked.map(c => c.el));
     fitLabels();
 
