@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leaderboards · Haoquan Zhang</title>
+    <meta name="author" content="Haoquan Zhang">
+    <meta name="description" content="Compare model scores on PixelBench and HorizonVideo.">
+    <link rel="canonical" href="https://haoquanzhang.github.io/leaderboards/">
+    <link rel="icon" href="../images/favicon/iris.webp">
+    <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body class="lb" id="top">
+    <header class="lb-chrome">
+      <div class="lb-chrome-inner">
+        <a class="lb-brand" href="../" aria-label="Back to Haoquan Zhang's homepage">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 10H4m6-6-6 6 6 6"/>
+          </svg>
+          <span>Haoquan<span class="lb-surname"> Zhang</span></span>
+        </a>
+        <nav aria-label="Benchmarks">
+          <a href="#PixelBench">PixelBench</a>
+          <a href="#HorizonVideo">HorizonVideo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lb-page">
+      <div class="lb-hero">
+        <h1>Leaderboards</h1>
+        <noscript>Enable JavaScript to compare model scores.</noscript>
+      </div>
+
+      <section class="leaderboard" id="PixelBench" aria-labelledby="pixelbench-title">
+        <div class="lb-heading">
+          <h2 id="pixelbench-title">PixelBench</h2>
+          <span class="lb-count"></span>
+          <span class="lb-note">Preliminary</span>
+        </div>
+      </section>
+
+      <section class="leaderboard" id="HorizonVideo" aria-labelledby="horizonvideo-title">
+        <div class="lb-heading">
+          <h2 id="horizonvideo-title">HorizonVideo</h2>
+          <span class="lb-count"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lb-footer">
+      <a href="#top" aria-label="Back to top"></a>
+    </footer>
+  </body>
+</html>

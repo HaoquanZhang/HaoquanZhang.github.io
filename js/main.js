@@ -68,6 +68,12 @@ function updateSiteNav() {
 }
 
 function initSiteNav() {
+  // Keep bookmarks to the former homepage section working.
+  if (window.location.hash === '#Leaderboards') {
+    window.location.replace('leaderboards/');
+    return;
+  }
+
   updateSiteNav();
   window.addEventListener('scroll', updateSiteNav, { passive: true });
   window.addEventListener('resize', updateSiteNav, { passive: true });
