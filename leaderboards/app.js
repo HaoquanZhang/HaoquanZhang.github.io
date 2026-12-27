@@ -2,6 +2,51 @@ import { benchmarks, models } from '../data/leaderboards.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+// The published metrics are already on a 0–100 scale. Never rescale to the visible cohort.
+function indexScores({ PixelBench, HorizonVideo }) {
+  const rows = [];
+  for (const [id, { t2p, i2p, accuracy }] of Object.entries(PixelBench.scores)) {
+    const { fgs, rate } = HorizonVideo.scores[id] ?? {};
+    if (![t2p, i2p, accuracy, fgs, rate].every(Number.isFinite)) continue;
+    const symbolic = (t2p + i2p + accuracy) / 3;
+    const agentic = (fgs + rate) / 2;
+    rows.push({ id, symbolic, agentic, total: (symbolic + agentic) / 2 });
+  }
+  return rows.sort((a, b) => b.total - a.total);
+}
+
+function renderIndex() {
+  const body = document.querySelector('.vii tbody');
+  const rows = indexScores(benchmarks);
+  const points = new Intl.NumberFormat('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  let rank = 0;
+  rows.forEach(({ id, symbolic, agentic, total }, i) => {
+    if (total !== rows[i - 1]?.total) rank = i + 1;
+    const { name, variant, logo, color } = models[id];
+    const row = body.insertRow();
+    row.dataset.model = id;
+    row.style.setProperty('--color', color);
+    row.style.setProperty('--delay', `${Math.min(i * 45, 630)}ms`);
+    row.innerHTML = `
+      <td class="vii-rank">${rank}</td>
+      <th scope="row"><div class="vii-model">
+        <img src="../images/leaderboards/${logo}.svg" width="20" height="20" alt="">
+        <span>${name} <span>${variant}</span></span>
+      </div></th>
+      <td class="vii-total"><div class="vii-score">
+        ${points.format(total)}
+        <span class="vii-track" aria-hidden="true" style="--score: ${total}%"></span>
+      </div></td>
+      <td>${points.format(symbolic)}</td>
+      <td>${points.format(agentic)}</td>`;
+  });
+  if (!rows.length) {
+    const cell = body.insertRow().insertCell();
+    cell.colSpan = 5;
+    cell.textContent = 'No models have results for all five metrics yet.';
+  }
+}
+
 // Invert the time coordinate of cubic-bezier(.22, 1, .36, 1) for the counters.
 function ease(time) {
   let t = time;
@@ -47,7 +92,6 @@ function initLeaderboard(board) {
   const { metrics, scores } = benchmarks[board.id];
   const entries = Object.entries(scores).map(([id, values]) => createEntry(id, values));
   const heading = board.querySelector('.lb-heading');
-  const count = board.querySelector('.lb-count');
   const controls = document.createElement('div');
   controls.className = 'lb-metrics';
   controls.setAttribute('role', 'radiogroup');
@@ -133,7 +177,6 @@ function initLeaderboard(board) {
     const ranked = entries
       .filter(c => Number.isFinite(c.scores[metric.key]))
       .sort((a, b) => b.scores[metric.key] - a.scores[metric.key]);
-    count.textContent = metric.count;
     plot.setAttribute('aria-label', `${board.id} · ${metric.label}`);
     plot.style.setProperty('--shown', ranked.length);
     const ceiling = Math.max(10, Math.ceil(ranked[0].scores[metric.key] / 10) * 10);
@@ -183,7 +226,9 @@ function initLeaderboard(board) {
       draw(begin);
     }
 
-    if (entering && !reducedMotion.matches && 'IntersectionObserver' in window) {
+    // Do not leave a partially visible chart blank below the index on first paint.
+    const belowFold = entering && plot.getBoundingClientRect().top >= window.innerHeight;
+    if (belowFold && !reducedMotion.matches && 'IntersectionObserver' in window) {
       plot.classList.add('is-waiting');
       observer = new IntersectionObserver(([entry]) => {
         const tooTall = entry.boundingClientRect.height * 0.45 > window.innerHeight;
@@ -201,4 +246,5 @@ function initLeaderboard(board) {
   render(true);
 }
 
+renderIndex();
 document.querySelectorAll('.leaderboard').forEach(initLeaderboard);

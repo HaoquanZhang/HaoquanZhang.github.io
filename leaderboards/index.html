@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Leaderboards · Haoquan Zhang</title>
+    <title>Visual Intelligence Index (VII) · Haoquan Zhang</title>
     <meta name="author" content="Haoquan Zhang">
-    <meta name="description" content="Compare model scores on PixelBench and HorizonVideo.">
+    <meta name="description" content="Compare the Visual Intelligence Index (VII) and its two components: Symbolic Vision on PixelBench and Agentic Vision on HorizonVideo.">
     <link rel="canonical" href="https://haoquanzhang.github.io/leaderboards/">
     <link rel="icon" href="../images/favicon/iris.webp">
     <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,31 +21,71 @@
           </svg>
           <span>Haoquan<span class="lb-surname"> Zhang</span></span>
         </a>
-        <nav aria-label="Benchmarks">
-          <a href="#PixelBench">PixelBench</a>
-          <a href="#HorizonVideo">HorizonVideo</a>
+        <nav aria-label="Leaderboards">
+          <a href="#top" class="vii-link" aria-label="VII · Visual Intelligence Index">
+            <span>VII</span>
+            <svg viewBox="0 0 130 64" width="30" height="15" aria-hidden="true"><use href="#vii-lines"/></svg>
+          </a>
+          <a href="#PixelBench">Symbolic<span> Vision</span></a>
+          <a href="#HorizonVideo">Agentic<span> Vision</span></a>
         </nav>
       </div>
     </header>
 
     <main class="lb-page">
-      <div class="lb-hero">
-        <h1>Leaderboards</h1>
-        <noscript>Enable JavaScript to compare model scores.</noscript>
-      </div>
+      <header class="lb-hero">
+        <div>
+          <h1>Visual Intelligence Index</h1>
+          <p class="lb-tagline">Making the Unverifiable Verifiable.</p>
+        </div>
+        <svg class="vii-mark" viewBox="0 0 130 64" aria-hidden="true">
+          <g id="vii-lines" fill="currentColor">
+            <path d="M0 0h5l24 64h-5zm8 0h5l24 64h-5zm8 0h5l24 64h-5z"/>
+            <path d="M48 0h5L37 42.67 34.5 36zM56 0h5L41 53.33 38.5 46.67zM64 0h5L45 64l-2.5-6.67z"/>
+            <path d="M78 0h5v64h-5zm8 0h5v64h-5zm8 0h5v64h-5zm15 0h5v64h-5zm8 0h5v64h-5zm8 0h5v64h-5z"/>
+          </g>
+        </svg>
+      </header>
+
+      <noscript>Enable JavaScript to compare model scores.</noscript>
+      <section class="vii" aria-label="Overall ranking">
+        <table aria-label="Visual Intelligence Index scores, highest first">
+          <thead>
+            <tr>
+              <th scope="col" class="vii-rank" aria-label="Rank">#</th>
+              <th scope="col">Model</th>
+              <th scope="col" class="vii-total" aria-sort="descending">VII<small aria-hidden="true"> ↓</small></th>
+              <th scope="col">Symbolic<span> Vision</span></th>
+              <th scope="col">Agentic<span> Vision</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <details class="vii-method">
+          <summary>How is VII calculated?</summary>
+          <p>VII is the average of two scores on a 0–100 scale. Each contributes 50%.</p>
+          <p><strong>Symbolic Vision</strong> averages Text-to-Pixel, Image-to-Pixel and Understanding on PixelBench.</p>
+          <p><strong>Agentic Vision</strong> averages Fine-grained score and Pass rate on HorizonVideo.</p>
+          <p>We include a model only when the same model ID has all five scores. Each benchmark uses its own evaluation settings.
+            We round after averaging. Switching metrics below does not change VII.</p>
+        </details>
+      </section>
 
       <section class="leaderboard" id="PixelBench" aria-labelledby="pixelbench-title">
         <div class="lb-heading">
-          <h2 id="pixelbench-title">PixelBench</h2>
-          <span class="lb-count"></span>
-          <span class="lb-note">Preliminary</span>
+          <div class="lb-title">
+            <h2 id="pixelbench-title">Symbolic Vision</h2>
+            <a class="lb-benchmark" href="../pixelbench/">PixelBench<span aria-hidden="true">↑</span></a>
+          </div>
         </div>
       </section>
 
       <section class="leaderboard" id="HorizonVideo" aria-labelledby="horizonvideo-title">
         <div class="lb-heading">
-          <h2 id="horizonvideo-title">HorizonVideo</h2>
-          <span class="lb-count"></span>
+          <div class="lb-title">
+            <h2 id="horizonvideo-title">Agentic Vision</h2>
+            <span class="lb-benchmark">HorizonVideo</span>
+          </div>
         </div>
       </section>
     </main>

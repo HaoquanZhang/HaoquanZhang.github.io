@@ -74,6 +74,15 @@
   transition: color 180ms ease;
 }
 
+.lb-chrome .vii-link {
+  color: var(--ink);
+  font-weight: 720;
+}
+
+.vii-link svg {
+  display: none;
+}
+
 .lb-chrome a:hover,
 .lb-chrome a:focus-visible {
   color: #000;
@@ -82,17 +91,160 @@
 }
 
 .lb-hero {
-  margin: 18px auto 30px;
-  max-width: 780px;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 30px 0 32px;
+}
+
+.vii-mark {
+  flex: none;
+  width: clamp(86px, 10vw, 126px);
 }
 
 .lb-hero h1 {
   margin: 0;
-  font-size: clamp(30px, 4vw, 42px);
-  line-height: 1.12;
+  font-size: clamp(32px, 4.2vw, 46px);
+  line-height: 1.08;
+  font-weight: 670;
+  letter-spacing: -0.05em;
+}
+
+.lb-tagline {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: clamp(14px, 3.8vw, 15px);
+  font-weight: 450;
+  letter-spacing: -0.01em;
+}
+
+.vii {
+  margin-bottom: 48px;
+}
+
+.vii table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: right;
+}
+
+.vii :is(th, td) {
+  padding: 11px 0;
+}
+
+.vii thead th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  border-bottom: 1px solid #e5e6e8;
+}
+
+.vii th:nth-child(2),
+.vii .vii-total,
+.vii .vii-rank {
+  text-align: left;
+}
+
+.vii .vii-rank {
+  width: 5%;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.vii-model {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+}
+
+.vii-model img {
+  object-fit: contain;
+}
+
+.vii .vii-total {
+  width: 36%;
+  color: var(--ink);
   font-weight: 680;
-  letter-spacing: -0.04em;
+}
+
+.vii-score {
+  display: grid;
+  grid-template-columns: 4ch 1fr;
+  align-items: center;
+  gap: 16px;
+  font-size: 18px;
+  letter-spacing: -0.035em;
+}
+
+.vii-track {
+  height: 8px;
+  background: #f0f1f3;
+  border-radius: 2px;
+}
+
+.vii-track::before {
+  content: '';
+  display: block;
+  width: var(--score);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color);
+  transform-origin: left;
+}
+
+.vii-method {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.vii-method summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding-block: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.vii-method summary::-webkit-details-marker {
+  display: none;
+}
+
+.vii-method summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.vii-method[open] summary::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.vii-method summary:hover,
+.vii-method[open] summary,
+.vii-method strong {
+  color: var(--ink);
+}
+
+.vii-method p {
+  margin: 6px 0 0;
+  max-width: 82ch;
+}
+
+.vii-method strong {
+  font-weight: 600;
 }
 
 .leaderboard {
@@ -102,35 +254,50 @@
 }
 
 .leaderboard + .leaderboard {
-  margin-top: 22px;
+  margin-top: 32px;
 }
 
 .lb-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+}
+
+.lb-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  color: var(--muted);
 }
 
 .lb-heading h2 {
   margin: 0;
-  font-size: 26px;
-  font-weight: 680;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 650;
   letter-spacing: -0.03em;
   line-height: 1.15;
 }
 
-.lb-count,
-.lb-note {
-  font-size: 12px;
-  color: var(--muted);
+.lb-benchmark {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
 }
 
-.lb-count {
-  padding: 2px 9px;
-  border-radius: 24px;
-  background: #f4f5f6;
-  border: 1px solid #e9ebed;
+.lb-benchmark span {
+  display: inline-block;
+  margin-left: 0.2em;
+  transform: rotate(45deg);
+}
+
+a.lb-benchmark:is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .lb-metrics {
@@ -393,7 +560,32 @@
   }
 
   .lb-hero {
-    margin: 18px auto 34px;
+    margin: 22px 0 18px;
+  }
+
+  .vii {
+    margin-bottom: 36px;
+  }
+
+  .vii table {
+    font-size: 13px;
+  }
+
+  .vii .vii-total {
+    width: 25%;
+  }
+
+  .vii-score {
+    gap: 6px;
+    font-size: 16px;
+  }
+
+  .vii-model {
+    gap: 7px;
+  }
+
+  .vii thead span {
+    display: none;
   }
 
   .leaderboard {
@@ -406,17 +598,16 @@
     margin-top: 42px;
   }
 
-  .lb-heading {
-    gap: 8px;
+  .lb-title {
+    column-gap: 8px;
   }
 
   .lb-heading h2 {
-    font-size: 22px;
+    font-size: clamp(18px, 5vw, 20px);
   }
 
-  .lb-count,
-  .lb-note {
-    font-size: 11px;
+  .lb-benchmark {
+    font-size: clamp(12px, 3.4vw, 13px);
   }
 
   .lb-readout {
@@ -513,18 +704,14 @@
   .lb-delta.is-down svg {
     transform: rotate(90deg);
   }
-}
 
-@media (max-width: 710px) {
   .lb-heading {
-    display: grid;
-    grid-template-columns: max-content max-content 1fr;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .lb-metrics {
-    grid-column: 1 / -1;
-    justify-self: start;
-    margin: 5px 0 0;
+    margin-left: 0;
   }
 
   .lb-metrics label {
@@ -533,12 +720,69 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 590px) {
+  .vii-mark,
+  .vii-link span {
+    display: none;
+  }
+
+  .vii-link svg {
+    display: block;
+  }
+
+  .lb-hero h1 {
+    font-size: clamp(25px, 7.8vw, 34px);
+  }
+
+  .vii-track {
+    display: block;
+    width: 34px;
+    height: 3px;
+    margin: 2px 0 0 auto;
+  }
+
+  .vii .vii-total {
+    width: auto;
+    text-align: right;
+  }
+
+  .vii-score {
+    display: block;
+  }
+
+  .vii-model span span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 450;
+  }
+
+  .vii-model img {
+    width: 17px;
+    height: 17px;
+  }
+
+  .vii :is(th, td) {
+    padding-block: 7px;
+  }
+
+  .vii thead th,
+  .vii .vii-rank {
+    font-size: 11px;
+  }
+
+  .vii-method {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 460px) {
   .lb-chrome-inner {
     font-size: 12px;
   }
 
-  .lb-surname {
+  .lb-surname,
+  .lb-chrome nav span {
     display: none;
   }
 }
@@ -546,6 +790,18 @@
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  .vii tbody tr {
+    animation: lb-label-in 220ms ease-out var(--delay) backwards;
+  }
+
+  .vii-track::before {
+    animation: vii-fill 900ms var(--ease) var(--delay) backwards;
+  }
+
+  @keyframes vii-fill {
+    from { transform: scaleX(0); }
   }
 }
 
